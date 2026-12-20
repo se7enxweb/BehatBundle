@@ -9,6 +9,7 @@ on:
 
 jobs:
     examples:
+        if: github.repository_owner == 'ezsystems' || github.repository_owner == 'ibexa'
         name: "BehatBundle examples"
         uses: ezsystems/ezplatform/.github/workflows/callable-browser-tests.yaml@2.5
         with:
@@ -16,6 +17,7 @@ jobs:
         secrets:
             SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
     personas:
+        if: github.repository_owner == 'ezsystems' || github.repository_owner == 'ibexa'
         name: "BehatBundle personas tests"
         uses: ezsystems/ezplatform/.github/workflows/callable-browser-tests.yaml@2.5
         with:
@@ -23,6 +25,7 @@ jobs:
         secrets:
             SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
     admin-ui-modules:
+        if: github.repository_owner == 'ezsystems' || github.repository_owner == 'ibexa'
         name: "AdminUI Modules tests"
         uses: ezsystems/ezplatform/.github/workflows/callable-browser-tests.yaml@2.5
         with:
