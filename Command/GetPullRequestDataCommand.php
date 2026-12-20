@@ -31,12 +31,12 @@ class GetPullRequestDataCommand extends Command
     {
         parent::__construct();
         $this->httpClient = new Curl(
+            new HttpFactory(),
             [
                 'verify' => false,
                 'timeout' => 90,
                 'allow_redirects' => true,
-            ],
-            new HttpFactory()
+            ]
         );
     }
 
